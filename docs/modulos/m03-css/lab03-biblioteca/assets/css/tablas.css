@@ -1,0 +1,139 @@
+/* =====================================================================
+   tablas.css — Laboratorio 3 · Biblioteca Universitaria (integrante B)
+   Las dos tablas de catalogo.html: la Colección General y Mis préstamos.
+
+   1. Contenedor desplazable
+   2. Tabla, título y celdas
+   3. Encabezados de dos niveles y filas alternas
+   4. Columna de títulos fija al desplazarse
+   5. Números y estados: agotado y límite de renovaciones
+   6. Pie de la tabla
+   ===================================================================== */
+
+/* ---------------------------------------------------------------------
+   1. Contenedor desplazable (div tabindex="0" role="region")
+      En el teléfono la tabla no cabe: el contenedor se desplaza en
+      horizontal y la página no. Como recibe el foco con Tab, su foco
+      debe verse (el de base.css ya lo cubre).
+   --------------------------------------------------------------------- */
+div[role="region"] {
+  /* Tokens locales derivados de las variables de base.css */
+  --borde-tabla: color-mix(in srgb, var(--tinta) 30%, var(--superficie));
+  --fila-alterna: var(--fila, color-mix(in srgb, var(--primario) 7%, var(--superficie)));
+
+  overflow-x: auto;
+  max-width: 100%;
+  background-color: var(--superficie);
+  border: 1px solid var(--borde-tabla);
+  border-radius: var(--radio, 0.5rem);
+}
+
+/* ---------------------------------------------------------------------
+   2. Tabla, título y celdas
+   --------------------------------------------------------------------- */
+table {
+  width: 100%;
+  min-width: 42rem;
+  border-collapse: collapse;
+}
+
+caption {
+  padding: 0.75rem 1rem;
+  font-family: var(--fuente-titulos, "Lora", Georgia, serif);
+  font-weight: 700;
+  font-size: 1.125rem;
+  text-align: left;
+}
+
+th,
+td {
+  padding: 0.625rem 1rem;
+  border-bottom: 1px solid var(--borde-tabla);
+  text-align: left;
+}
+
+/* ---------------------------------------------------------------------
+   3. Encabezados de dos niveles y filas alternas
+      thead con el color de la cabecera del sitio; el encabezado común
+      (scope="colgroup") se centra sobre sus dos columnas.
+   --------------------------------------------------------------------- */
+thead th {
+  background-color: var(--cabecera, var(--tinta));
+  color: var(--cabecera-texto, var(--fondo));
+  font-weight: 700;
+  vertical-align: bottom;
+}
+
+thead th[scope="colgroup"] {
+  text-align: center;
+}
+
+tbody tr:nth-child(even) {
+  background-color: var(--fila-alterna);
+}
+
+/* ---------------------------------------------------------------------
+   4. Columna de títulos fija al desplazarse
+      Cuando el contenedor se desplaza en horizontal, el título del libro
+      se queda a la vista (position: sticky dentro del contenedor). Necesita
+      fondo opaco para tapar las celdas que pasan por debajo.
+   --------------------------------------------------------------------- */
+tbody th[scope="row"] {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background-color: var(--superficie);
+  box-shadow: 1px 0 0 var(--borde-tabla);
+}
+
+tbody tr:nth-child(even) th[scope="row"] {
+  background-color: var(--fila-alterna);
+}
+
+/* ---------------------------------------------------------------------
+   5. Números y estados
+      Las cantidades se alinean a la derecha y con cifras del mismo
+      ancho, para compararlas en columna. El dato ya está en el texto
+      (0, 3 de 3): el color y el fondo solo lo realzan.
+   --------------------------------------------------------------------- */
+td[headers~="col-anio"],
+td[headers~="ej-sala"],
+td[headers~="ej-dom-total"],
+td[headers~="ej-dom-disp"],
+tbody td:last-child,
+tfoot td {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+#col-anio,
+#ej-sala,
+#ej-dom-total,
+#ej-dom-disp {
+  text-align: right;
+}
+
+td time {
+  font-variant-numeric: tabular-nums;
+}
+
+td.agotado,
+td.limite {
+  color: var(--error);
+  background-color: color-mix(in srgb, var(--error) 12%, var(--superficie));
+  font-weight: 700;
+}
+
+/* ---------------------------------------------------------------------
+   6. Pie de la tabla
+   --------------------------------------------------------------------- */
+tfoot {
+  font-weight: 700;
+}
+
+tfoot th,
+tfoot td {
+  border-top: 2px solid var(--borde-tabla);
+  border-bottom: 0;
+  background-color: var(--superficie);
+}
