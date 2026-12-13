@@ -61,14 +61,28 @@ mostrar(`Servicios de la categoría ${CATEGORIA}`, lineas);
 // =====================================================================
 // PASO 4 · reduce: costo de un plan de vacunación
 // =====================================================================
+
 // TODO 4.1 El plan: un arreglo de códigos.
+const PLAN_CACHORRO = ["VAC-02", "VAC-02", "VAC-01"];
 
 // TODO 4.2 De códigos a servicios con map + find.
+const dosisDelPlan = PLAN_CACHORRO.map((codigo) =>
+  SERVICIOS.find((servicio) => servicio.codigo === codigo)
+);
 
 // TODO 4.3 El total con reduce.
+const totalPlan = dosisDelPlan.reduce(
+  (total, servicio) => total + servicio.precioPerro,
+  0
+);
 
 // TODO 4.4 Muestra cada dosis y el total.
-
+mostrar("Plan de vacunación de un cachorro", [
+  ...dosisDelPlan.map((servicio, i) =>
+    `Dosis ${i + 1}: ${servicio.nombre} · ${formatearPrecio(servicio.precioPerro)}`
+  ),
+  `Total del plan: ${formatearPrecio(totalPlan)}`,
+]);
 
 // =====================================================================
 // PASO 5 · Clase Cita con estado privado y validación
