@@ -138,6 +138,30 @@ class Cita {
 // =====================================================================
 // PASO 6 · try...catch: una cita válida y dos inválidas
 // =====================================================================
+
 // TODO 6.1 Las tres solicitudes de prueba.
+const solicitudes = [
+  ["Luna", "CON-01", "2026-12-10"],
+  ["Rocky", "PEL-99", "2026-12-11"],
+  ["Kira", "VAC-03", ""],
+];
 
 // TODO 6.2 Recorrerlas con for...of y try...catch.
+for (const [mascota, codigo, fecha] of solicitudes) {
+  try {
+    const cita = new Cita(mascota, codigo, fecha);
+
+    cita.confirmar();
+
+    mostrar("Cita registrada", cita.resumen());
+
+  } catch (error) {
+    console.error(`${error.name}: ${error.message}`);
+
+    mostrar(
+      "No se pudo registrar la cita",
+      `${mascota}: ${error.message}`,
+      "error"
+    );
+  }
+}
