@@ -40,14 +40,23 @@ function formatearPrecio(valor) {
 // =====================================================================
 // PASO 3 · filter + map: servicios de una categoría
 // =====================================================================
+
 // TODO 3.1 La categoría elegida, en una constante.
+const CATEGORIA = "vacunas";
 
 // TODO 3.2 filter: los servicios de esa categoría.
+const deLaCategoria = SERVICIOS.filter(
+  (servicio) => servicio.categoria === CATEGORIA
+);
 
 // TODO 3.3 map: cada servicio convertido en una línea de texto.
+const lineas = deLaCategoria.map(
+  ({ nombre, precioPerro, precioGato, duracionMin }) =>
+    `${nombre} · perro ${formatearPrecio(precioPerro)} · gato ${formatearPrecio(precioGato)} · ${duracionMin} min`
+);
 
 // TODO 3.4 Muestra las líneas con mostrar().
-
+mostrar(`Servicios de la categoría ${CATEGORIA}`, lineas);
 
 // =====================================================================
 // PASO 4 · reduce: costo de un plan de vacunación
