@@ -25,13 +25,17 @@ mostrar("Servicios registrados", `La clinica ofrece ${SERVICIOS.length} servicio
 // =====================================================================
 // PASO 2 · Función pura para el formato de precio
 // =====================================================================
+
 // TODO 2.1 formatearPrecio(valor):
 //   formatearPrecio(18)   → "B/. 18.00"
 //   formatearPrecio(null) → "no aplica"
 function formatearPrecio(valor) {
+  if (valor === null) {
+    return "no aplica";
+  }
 
+  return `B/. ${valor.toFixed(2)}`;
 }
-
 
 // =====================================================================
 // PASO 3 · filter + map: servicios de una categoría
