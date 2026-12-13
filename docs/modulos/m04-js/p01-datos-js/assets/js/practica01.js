@@ -88,15 +88,52 @@ mostrar("Plan de vacunación de un cachorro", [
 // PASO 5 · Clase Cita con estado privado y validación
 // =====================================================================
 class Cita {
-  // TODO 5.1 Campo privado #estado, que empieza en "pendiente".
 
+  // TODO 5.1 Campo privado #estado, que empieza en "pendiente".
+  #estado = "pendiente";
+
+  // TODO 5.2 Validar los tres datos con throw y guardarlos.
   constructor(mascota, codigoServicio, fecha) {
-    // TODO 5.2 Validar los tres datos con throw y guardarlos.
+
+    // Validar el nombre de la mascota.
+    if (!mascota?.trim()) {
+      throw new Error("Falta el nombre de la mascota");
+    }
+
+    // Buscar el servicio por su código.
+    const servicio = SERVICIOS.find(
+      (s) => s.codigo === codigoServicio
+    );
+
+    // Validar que el servicio exista.
+    if (!servicio) {
+      throw new Error(`El servicio ${codigoServicio} no existe`);
+    }
+
+    // Validar que exista una fecha.
+    if (!fecha) {
+      throw new RangeError("La cita necesita una fecha");
+    }
+
+    // Guardar los datos de la cita.
+    this.mascota = mascota.trim();
+    this.servicio = servicio;
+    this.fecha = fecha;
   }
 
-  // TODO 5.3 getter estado, método confirmar() y método resumen().
-}
+  // TODO 5.3 Getter estado, método confirmar() y método resumen().
+  get estado() {
+    return this.#estado;
+  }
 
+  confirmar() {
+    this.#estado = "confirmada";
+  }
+
+  resumen() {
+    return `${this.mascota} · ${this.servicio.nombre} · ${this.fecha} · ${this.#estado}`;
+  }
+}
 
 // =====================================================================
 // PASO 6 · try...catch: una cita válida y dos inválidas
