@@ -1,0 +1,79 @@
+/* =====================================================================
+   practica01.js — Programa principal de la Práctica 1 (Módulo IV)
+   Datos de ConSentidos en JavaScript.
+   Se carga después de salida.js y servicios.js (los tres con defer),
+   así que aquí ya existen la función mostrar() y la constante SERVICIOS.
+
+   Cómo trabajar este archivo:
+   - Completa los TODO en orden, con la guía abierta: cada TODO tiene en
+     la guía su explicación, un ejemplo o molde y una comprobación.
+   - Respeta los nombres que ya vienen escritos (formatearPrecio, Cita…).
+   - Reglas: const por defecto, === siempre, nada de var.
+   ===================================================================== */
+"use strict";
+
+// =====================================================================
+// PASO 1 · Revisar los datos
+// =====================================================================
+
+// TODO 1.2 Muestra SERVICIOS en la consola como tabla.
+console.table(SERVICIOS);
+
+// TODO 1.3 Escribe en la página cuántos servicios hay, con mostrar().
+mostrar("Servicios registrados", `La clinica ofrece ${SERVICIOS.length} servicios.`);
+
+// =====================================================================
+// PASO 2 · Función pura para el formato de precio
+// =====================================================================
+// TODO 2.1 formatearPrecio(valor):
+//   formatearPrecio(18)   → "B/. 18.00"
+//   formatearPrecio(null) → "no aplica"
+function formatearPrecio(valor) {
+
+}
+
+
+// =====================================================================
+// PASO 3 · filter + map: servicios de una categoría
+// =====================================================================
+// TODO 3.1 La categoría elegida, en una constante.
+
+// TODO 3.2 filter: los servicios de esa categoría.
+
+// TODO 3.3 map: cada servicio convertido en una línea de texto.
+
+// TODO 3.4 Muestra las líneas con mostrar().
+
+
+// =====================================================================
+// PASO 4 · reduce: costo de un plan de vacunación
+// =====================================================================
+// TODO 4.1 El plan: un arreglo de códigos.
+
+// TODO 4.2 De códigos a servicios con map + find.
+
+// TODO 4.3 El total con reduce.
+
+// TODO 4.4 Muestra cada dosis y el total.
+
+
+// =====================================================================
+// PASO 5 · Clase Cita con estado privado y validación
+// =====================================================================
+class Cita {
+  // TODO 5.1 Campo privado #estado, que empieza en "pendiente".
+
+  constructor(mascota, codigoServicio, fecha) {
+    // TODO 5.2 Validar los tres datos con throw y guardarlos.
+  }
+
+  // TODO 5.3 getter estado, método confirmar() y método resumen().
+}
+
+
+// =====================================================================
+// PASO 6 · try...catch: una cita válida y dos inválidas
+// =====================================================================
+// TODO 6.1 Las tres solicitudes de prueba.
+
+// TODO 6.2 Recorrerlas con for...of y try...catch.
