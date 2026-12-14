@@ -40,7 +40,11 @@ const planVacio = document.querySelector("#plan-vacio");
 const totalPlan = document.querySelector("#total-plan");
 const formSolicitud = document.querySelector("#form-solicitud");
 const resumen = document.querySelector("#resumen");
+const estadoCarga = document.querySelector("#estado-carga");
+const mensajeCarga = document.querySelector("#mensaje-carga");
+const btnReintentar = document.querySelector("#btn-reintentar");
 const plan = []; // códigos de los servicios elegidos, sin repetir. Ej.: ["VAC-01", "CON-01"]
+let servicios = []; // se llena con lo que devuelva data/servicios.json
 
 // 1.2 Función auxiliar YA RESUELTA: crea una celda <td> con su texto.
 //   crearCelda("VAC-01")                → <td>VAC-01</td>
@@ -101,7 +105,7 @@ function pintarTabla() {
   const categoria = filtroCategoria.value;
   const texto = buscar.value.trim().toLowerCase();
 
-  const visibles = SERVICIOS.filter((s) =>
+  const visibles = servicios.filter((s) =>
     (categoria === "todas" || s.categoria === categoria) &&
     s.nombre.toLowerCase().includes(texto)
   );
@@ -116,7 +120,7 @@ function pintarTabla() {
 
 // TODO 2.1 llenarCategorias(): una <option> por cada categoría distinta.
 function llenarCategorias() {
-  const categorias = [...new Set(SERVICIOS.map((s) => s.categoria))];
+  const categorias = [...new Set(servicios.map((s) => s.categoria))];
 
   const opciones = categorias.map((categoria) => {
     const opcion = document.createElement("option");
@@ -150,7 +154,7 @@ function precioSegunEspecie(servicio) {
 // TODO 3.2 pintarPlan(): lista del plan, aviso de plan vacío y total.
 function pintarPlan() {
   // 1. De códigos a servicios completos
-  const elegidos = plan.map((codigo) => SERVICIOS.find((s) => s.codigo === codigo));
+  const elegidos = plan.map((codigo) => servicios.find((s) => s.codigo === codigo));
 
   // 2. Un <li> por servicio
   const items = elegidos.map((servicio) => {
@@ -303,6 +307,13 @@ formSolicitud.addEventListener("submit", (event) => {
 
   formSolicitud.reset();
 });
+
+const controles = [
+  filtroCategoria,
+  filtroEspecie,
+  buscar,
+  formSolicitud.querySelector("button")
+];
 
 // =====================================================================
 // INICIO
