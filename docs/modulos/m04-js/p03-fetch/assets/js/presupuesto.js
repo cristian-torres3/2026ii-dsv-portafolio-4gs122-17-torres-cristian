@@ -315,11 +315,71 @@ const controles = [
   formSolicitud.querySelector("button")
 ];
 
+// TODO 3.1 - 3.4 cargarServicios()
+async function cargarServicios() {
+
+  // Estado "cargando"
+  estadoCarga.classList.remove("con-error");
+  mensajeCarga.textContent = "Cargando servicios...";
+  btnReintentar.hidden = true;
+
+  controles.forEach((control) => {
+    control.disabled = true;
+  });
+
+  try {
+    const respuesta = await fetch("data/servicios.json");
+
+    if (!respuesta.ok) {
+      throw new Error(`El servidor respondió ${respuesta.status} (${respuesta.statusText})`);
+    }
+
+    const datos = await respuesta.json();
+
+    servicios = datos.servicios;
+
+    console.log(`Servicios cargados: ${servicios.length} (actualizado el ${datos.actualizado})`);
+
+    filtroCategoria.replaceChildren(filtroCategoria.options[0]);
+
+    llenarCategorias();
+    pintarTabla();
+    pintarPlan();
+
+    mensajeCarga.textContent = "";
+
+  } catch (error) {
+    console.error("No se pudieron cargar los servicios:", error);
+
+    if (error instanceof TypeError) {
+      mensajeCarga.textContent = "No se pudo conectar para leer los servicios. " +
+        "Revisa que la página se abra con un servidor (http://), no con doble clic.";
+
+    } else if (error instanceof SyntaxError) {
+      mensajeCarga.textContent = "El archivo de servicios no tiene un formato JSON válido.";
+
+    } else {
+      mensajeCarga.textContent = `No se pudieron leer los servicios: ${error.message}.`;
+    }
+
+    estadoCarga.classList.add("con-error");
+
+    btnReintentar.hidden = false;
+
+  } finally {
+    controles.forEach((control) => {
+      control.disabled = false;
+    });
+  }
+}
+
+// TODO 3.5 Botón Reintentar
+btnReintentar.addEventListener("click", cargarServicios);
+
 // =====================================================================
 // INICIO
 // =====================================================================
 // TODO Llama aquí, en este orden, a llenarCategorias(), pintarTabla() y pintarPlan().
 //   (Ve descomentando cada línea cuando hayas escrito su función.)
-llenarCategorias();
-pintarTabla();
 pintarPlan();
+cargarServicios();
