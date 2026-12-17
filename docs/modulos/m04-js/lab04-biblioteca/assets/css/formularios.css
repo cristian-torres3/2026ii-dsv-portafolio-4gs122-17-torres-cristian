@@ -1,0 +1,254 @@
+/* =====================================================================
+   formularios.css — Laboratorio 3 · Biblioteca Universitaria (integrante C)
+   El formulario de prestamo.html. Mobile First: en el teléfono cada
+   etiqueta va encima de su campo; desde 48em, en dos columnas con Grid.
+
+   1. Grupos de campos (fieldset y legend)
+   2. Campos de texto, fecha y área de texto
+   3. Dos columnas desde 48em
+   4. Grupo de ejemplares: botones de opción y e.1 deshabilitado
+   5. Casillas de las condiciones
+   6. Estados: inválido tras interactuar
+   7. Botones
+   ===================================================================== */
+
+/* ---------------------------------------------------------------------
+   1. Grupos de campos
+      Cada fieldset funciona como una tarjeta independiente y utiliza
+      Grid para organizar sus elementos en una sola columna.
+      gap mantiene una separación uniforme entre los controles, mientras
+      que padding evita que el contenido quede pegado a los bordes.
+   --------------------------------------------------------------------- */
+   form fieldset {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--e3);
+      margin: 0;
+      padding: var(--e3);
+      border: 1px solid var(--borde);
+      border-radius: var(--radio);
+      background-color: var(--superficie);
+      min-width: 0;
+   }
+
+   /* Separa las tres tarjetas principales del formulario. */
+   form > fieldset {
+      margin-bottom: var(--e3);
+   }
+
+   /* Las leyendas utilizan la fuente de los títulos para identificar cada grupo. */
+   form legend {
+      font-family: var(--fuente-titulos);
+      font-weight: 700;
+      color: var(--tinta);
+      padding-inline: var(--e2);
+   }
+
+   /* Las ayudas se muestran con un tono suave para diferenciarlas del contenido principal. */
+   form p[id^="ayuda"] {
+      margin: 0;
+      color: var(--texto-suave);
+      font-size: 0.9rem;
+   }
+
+/* ---------------------------------------------------------------------
+   2. Campos de texto, fecha y área de texto
+      Los campos ocupan el ancho disponible, con un máximo de 40rem para
+      evitar que se extiendan demasiado en pantallas grandes.
+      Se establece una altura mínima de 44px para facilitar su interacción.
+      El borde utiliza --borde-campo, definido en base.css para ofrecer
+      un contraste adecuado sobre el fondo de los campos.
+   --------------------------------------------------------------------- */
+   form > fieldset > input:not([type="radio"]):not([type="checkbox"]),
+   form > fieldset > textarea {
+      width: 100%;
+      max-width: 40rem;
+      min-height: 44px;
+      padding: var(--e2);
+      border: 1px solid var(--borde-campo);
+      border-radius: var(--radio);
+      background-color: var(--superficie);
+      color: var(--tinta);
+      font: inherit;
+   }
+
+   /* El área de observaciones tiene una altura mayor y solo permite redimensionarse verticalmente. */
+   form > fieldset > textarea {
+      min-height: 8rem;
+      resize: vertical;
+   }
+
+/* ---------------------------------------------------------------------
+   3. Distribución en dos columnas desde 48em
+      Cuando la pantalla alcanza 48em, cada grupo principal utiliza
+      dos columnas: una de 13rem para las etiquetas y otra flexible
+      para los campos y sus ayudas. Los grupos anidados ocupan ambas 
+      columnas para conservar su propia distribución sin interferir 
+      con la cuadrícula principal.
+   --------------------------------------------------------------------- */
+   @media (width >= 48em) {
+      
+      /* Establece las dos columnas de los grupos principales. */
+      form > fieldset {
+         grid-template-columns: 13rem minmax(0, 1fr);
+         column-gap: var(--e3);
+      }
+
+      /* Las etiquetas de los campos se colocan en la primera columna. */
+      form > fieldset > label {
+         grid-column: 1;
+      }
+
+      /* Los campos y las ayudas se colocan en la segunda columna. */
+      form > fieldset > input:not([type="radio"]):not([type="checkbox"]),
+      form > fieldset > textarea,
+      form > fieldset > p[id^="ayuda"] {
+         grid-column: 2;
+      }
+
+      /* Los grupos de ejemplares ocupan el ancho completo del formulario. */
+      form > fieldset > fieldset {
+         grid-column: 1 / -1;
+      }
+   }
+
+/* ---------------------------------------------------------------------
+   4. Grupo de ejemplares y botones de opción
+
+      El fieldset anidado utiliza dos columnas para mantener cada botón
+      de opción junto a su etiqueta.
+
+      En teléfonos se muestra un ejemplar por línea. Desde 48em se
+      distribuyen los tres ejemplares horizontalmente.
+
+      accent-color aplica el color primario del sitio sin modificar
+      el diseño original de los controles del navegador.
+
+      El ejemplar e.1 está deshabilitado, por lo que su etiqueta se
+      muestra tachada para indicar visualmente que no está disponible.
+   --------------------------------------------------------------------- */
+   /* Organiza cada botón de opción junto a su etiqueta. */
+   form > fieldset > fieldset {
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--e2);
+   }
+
+   /* Los botones de opción tienen un tamaño de 24px y el color del sitio. */
+   form > fieldset > fieldset > input[type="radio"] {
+      width: 1.5rem;
+      height: 1.5rem;
+      margin: 0;
+      accent-color: var(--primario);
+      align-self: center;
+   }
+
+   /* La explicación del ejemplar deshabilitado ocupa todo el ancho del grupo. */
+   form > fieldset > fieldset > p[id^="ayuda"] {
+      grid-column: 1 / -1;
+   }
+
+   /* Identifica el ejemplar deshabilitado mediante texto tachado. */
+   form > fieldset > fieldset > input:disabled + label {
+      color: var(--texto-suave);
+      text-decoration: line-through;
+   }
+
+   /* En pantallas grandes, los tres ejemplares se muestran en una sola fila. */
+   @media (width >= 48em) {
+
+      form > fieldset > fieldset {
+         grid-template-columns: repeat(3, auto minmax(0, 1fr));
+      }
+   }
+
+/* ---------------------------------------------------------------------
+   5. Casillas de las condiciones
+      Las casillas y sus etiquetas son elementos hermanos directos
+      dentro del fieldset, por lo que se utiliza :has() para identificar
+      el grupo que contiene los controles de tipo checkbox. Se establece 
+      una columna pequeña para la casilla y otra flexible para el texto. 
+      Así, las etiquetas pueden ocupar varias líneas sin separarse de sus 
+      respectivas casillas.
+   --------------------------------------------------------------------- */
+   /* Identifica el grupo de condiciones y establece sus dos columnas. */
+   form > fieldset:has(> input[type="checkbox"]) {
+      grid-template-columns: 1.5rem minmax(0, 1fr);
+      column-gap: var(--e2);
+      align-items: start;
+   }
+
+   /* Las casillas se ubican en la primera columna y miden 24px. */
+   form > fieldset:has(> input[type="checkbox"]) > input[type="checkbox"] {
+      grid-column: 1;
+      width: 1.5rem;
+      height: 1.5rem;
+      margin: 0;
+      accent-color: var(--primario);
+   }
+
+   /* Las etiquetas de aceptación se ubican junto a sus respectivas casillas. */
+   form > fieldset:has(> input[type="checkbox"]) > input[type="checkbox"] + label {
+      grid-column: 2;
+   }
+
+   /* La etiqueta de observaciones ocupa ambas columnas. */
+   form > fieldset:has(> input[type="checkbox"]) > label[for="observaciones"] {
+      grid-column: 1 / -1;
+   }
+
+   /* El área de observaciones ocupa todo el ancho del grupo. */
+   form > fieldset:has(> input[type="checkbox"]) > textarea {
+      grid-column: 1 / -1;
+   }
+
+   /* La explicación de observaciones también ocupa todo el ancho. */
+   form > fieldset:has(> input[type="checkbox"]) > p[id="ayuda-observaciones"] {
+      grid-column: 1 / -1;
+   }
+
+/* ---------------------------------------------------------------------
+   6. Estados de validación
+      :user-invalid permite marcar los campos que no cumplen las reglas de validación 
+      después de que el usuario interactúa con ellos o intenta enviar el formulario. 
+      Se utiliza un borde de 2px con el color --error para que el estado de error 
+      también se distinga mediante el grosor del borde.
+   --------------------------------------------------------------------- */
+   form > fieldset > input:not([type="radio"]):not([type="checkbox"]):user-invalid,
+   form > fieldset > textarea:user-invalid {
+      border: 2px solid var(--error);
+   }
+
+/* ---------------------------------------------------------------------
+   7. Botones
+      Los botones tienen una altura mínima de 44px y utilizan las
+      variables del sitio para mantener una apariencia coherente.
+      El botón de envío tiene fondo primario y texto con el color
+      de fondo de la página. El botón de borrar conserva el fondo
+      transparente y utiliza únicamente el borde y el texto primario.
+   --------------------------------------------------------------------- */
+   /* Estilos compartidos para ambos botones. */
+   form > button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      margin: var(--e2) var(--e2) 0 0;
+      padding: var(--e2) var(--e3);
+      border: 2px solid var(--primario);
+      border-radius: var(--radio);
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+   }
+
+   /* El botón de envío utiliza el color primario como fondo. */
+   form > button[type="submit"] {
+      background-color: var(--primario);
+      color: var(--fondo);
+   }
+
+   /* El botón de borrar conserva el fondo transparente y el borde primario. */
+   form > button[type="reset"] {
+      background-color: transparent;
+      color: var(--primario);
+   }
